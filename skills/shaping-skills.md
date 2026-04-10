@@ -9,25 +9,23 @@ description: Skills for shaping work with Claude. Focused on the Shape Up method
 
 Skills for the Shape Up methodology — shaping pitches, betting tables, and scoping work before building. Based on Basecamp's Shape Up framework.
 
-## What It Does
+## Skills
 
-Provides structured workflows for the "shaping" phase of product development:
+### Document Skills — For Collaborative Work
 
-### Shaping
-- Define the problem and appetite (time budget)
-- Sketch a solution at the right level of abstraction
-- Identify rabbit holes and no-gos
-- Write a pitch document
+Turn transcripts of real conversations into structured shaping documents. Extremely GIGO (garbage in, garbage out) — they format and distill, not evaluate.
 
-### Betting
-- Evaluate pitches at the betting table
-- Compare options and make commitments
-- Set cycle boundaries
+**`/framing-doc`** — Turn conversation transcripts into a framing document that captures the problem worth solving and why it was chosen over alternatives.
 
-### Building
-- Break shaped work into scopes
-- Track hill charts for progress
-- Manage the build cycle
+**`/kickoff-doc`** — Turn a shaped project kickoff transcript into a reference document for the builder, capturing what was shaped and agreed.
+
+### Solo Skills — More Experimental
+
+For working with Claude directly on shaping and design.
+
+**`/shaping`** — Iterate on both the problem (requirements) and solution (shapes) before committing to implementation. Separates what you need from how you might build it, with fit checks.
+
+**`/breadboarding`** — Map a system into UI affordances, code affordances, and wiring. Shows what users can do and how it works underneath — in one view. Good for slicing into vertical scopes.
 
 ## Key Concepts
 
@@ -36,20 +34,26 @@ Not an estimate — it's how much time you're willing to spend. "Small batch" (1
 
 ### Pitches
 Shaped solutions ready for the betting table:
-- Problem statement
-- Appetite
+- Problem statement + appetite
 - Solution sketch (fat marker sketches, not wireframes)
-- Rabbit holes identified
-- No-gos defined
+- Rabbit holes identified + no-gos defined
 
 ### Scopes
-During building, work is organized into scopes — meaningful slices of functionality that can be completed independently.
+Meaningful slices of functionality that can be completed independently.
 
 ### Hill Charts
-Visual progress tracking: uphill (figuring things out) → downhill (executing).
+Visual progress: uphill (figuring things out) → downhill (executing).
 
 ## Installation
 
 ```bash
-npx skills add rjs/shaping-skills
+git clone https://github.com/rjs/shaping-skills.git ~/.local/share/shaping-skills
+ln -s ~/.local/share/shaping-skills/framing-doc ~/.claude/skills/framing-doc
+ln -s ~/.local/share/shaping-skills/kickoff-doc ~/.claude/skills/kickoff-doc
+ln -s ~/.local/share/shaping-skills/breadboarding ~/.claude/skills/breadboarding
+ln -s ~/.local/share/shaping-skills/shaping ~/.claude/skills/shaping
 ```
+
+## Hook: Ripple Check
+
+Includes a hook that reminds Claude to check for ripple effects when editing shaping documents. When Claude edits a `.md` file with `shaping: true` frontmatter, it prompts a checklist — update affordance tables, fit checks, work streams, etc.
